@@ -1,0 +1,72 @@
+*{box-sizing:border-box} [hidden]{display:none!important} :root{color-scheme:dark;--bg:#100c19;--fg:#f4edff;--panel:#20172de8;--line:#a78bfa38;--accent:#b48aff;--muted:#bbadc9}body.light{color-scheme:light;--bg:#f3ebff;--fg:#231139;--panel:#ffffffdd;--line:#8054c34a;--accent:#7032b2;--muted:#655573}body{margin:0;background:radial-gradient(ellipse at 50% 22%,#8546cc24,transparent 55%),var(--bg);color:var(--fg);font:15px system-ui,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent)}header{display:flex;align-items:center;gap:10px;padding:16px;position:sticky;top:0;z-index:5;background:var(--bg)}header strong{letter-spacing:5px}small{color:var(--muted);letter-spacing:0}#clock{margin-left:auto;font-variant-numeric:tabular-nums}.hero{text-align:center;padding:0 16px}#orb{width:min(320px,70vw);height:auto;display:block;margin:auto}#state{letter-spacing:5px;color:var(--accent);font-size:11px}.hero h1{font-weight:400;margin:12px 0}.selectors{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#conversation{max-width:850px;margin:20px auto 125px;padding:0 16px;display:grid;gap:10px}.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border:1px solid var(--line);background:var(--panel);border-radius:16px;line-height:1.6}.msg.user{margin-left:12%;border-color:var(--accent)}.msg.assistant{margin-right:8%}.msg button{display:block;margin-top:8px}footer{position:fixed;bottom:0;left:0;right:0;padding:12px;background:var(--bg);z-index:6}#chat{display:flex;max-width:850px;margin:auto;gap:6px}textarea{resize:vertical;min-width:0}#message{flex:1}#notice,#attachment{display:block;text-align:center;margin:5px}aside{position:fixed;left:0;top:75px;bottom:100px;width:min(300px,85vw);overflow:auto;background:var(--panel);padding:16px;z-index:10;border:1px solid var(--line)}#nav{display:grid;gap:6px}#history{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.window{position:fixed;top:12%;left:12%;width:min(650px,86vw);height: min(580px,70vh);min-width:260px;min-height:200px;resize:both;overflow:auto;background:var(--panel);border:1px solid var(--accent);border-radius:16px;box-shadow:0 20px 80px #0005;z-index:20;backdrop-filter:blur(18px)}.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;cursor:move;touch-action:none;border-bottom:1px solid var(--line)}.content{padding:15px;display:grid;gap:10px}.content textarea{width:100%;min-height:100px}.content video,.content img{width:100%;max-height:350px;object-fit:contain}.content a{color:var(--accent)}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:99}.overlay form{width:min(380px,90vw);display:grid;gap:12px;padding:30px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}.overlay h1{color:var(--accent)}.entry{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}.entry span{flex:1;overflow-wrap:anywhere}#autherror{color:#e98c9f}@media(max-width:600px){header small{display:none}header{padding:8px;gap:5px}header button{padding:7px}#chat button{padding:7px}.window{left:4%;width:92vw}.hero h1{font-size:22px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Interface da LIA */
+body {
+  --surface: #211b30;
+  --edge: #8973ac61;
+  --wash: radial-gradient(ellipse at 50% 39%, #3d235d 0%, transparent 54%), linear-gradient(150deg,#15101e,#100e19 68%,#24172e);
+  background: var(--wash) fixed;
+}
+body.light {
+  --surface: #fbf8ff;
+  --edge: #7464885c;
+  --wash: radial-gradient(ellipse at 46% 32%, #fffbff 2%,transparent 50%),linear-gradient(130deg,#e4d6fa,#f8edfa 51%,#d6e1fb);
+}
+#app {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px clamp(12px,4vw,60px);
+}
+header strong {font-size: 21px;letter-spacing: .18em}
+header button {background: transparent}
+#menu {font-weight: 700;letter-spacing: 2px}
+.hero {margin: auto 0 0;padding: 12px 12px 0}
+#orb {width: min(38vh,360px,78vw)}
+#state {font-weight: 650;letter-spacing: .19em}
+.hero h1 {font-size: clamp(24px,4vw,42px);letter-spacing: -.045em;margin: 8px auto 16px}
+select {padding: 6px 12px;border-radius: 18px;font-size: 14px;background-color: var(--surface)}
+#engine {display:block;margin-top: 8px}
+#conversation {width: min(760px,100%);margin: 16px auto auto;gap: 8px}
+#conversation:not(.all-messages) > :nth-last-child(n+3) {display:none}
+#app:has(.msg) #orb {width: min(15vh,130px)}
+#app:has(.msg) .hero h1 {display:none}
+#app:has(.msg) .selectors {margin-top: 10px}
+.msg {animation: appear .24s ease-out}
+.msg.user {justify-self: end;background: var(--panel);padding: 8px 16px;border-color: var(--edge)}
+.msg.assistant {padding: 12px 4px;margin: 0;background: transparent;border: 0;font-size: 1.08rem}
+.msg button {display: inline-block;padding: 4px 10px;margin-right: 6px;font-size: .82rem}
+footer {
+  position: sticky;bottom: 0;padding: 10px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom));
+  background: linear-gradient(transparent,var(--bg) 46%);
+}
+#chat {background: var(--surface);border: 1px solid var(--edge);align-items:center;border-radius: 22px;padding: 7px;box-shadow: 0 8px 30px #160d2317}
+#message {border:0;background: transparent;max-height: 30vh}
+#chat button {border: 0}
+#send {background:#7444b5;color:white;font-weight:600}
+#notice {font-size:.79rem}
+#attachment:empty {display:none}
+aside,.window,.overlay form {background: var(--surface);border-color:var(--edge)}
+aside {top: 65px;left: 8px;border-radius: 18px}
+#nav button {text-align:left}
+.overlay {background:var(--wash)}
+.overlay h1 {margin:0;letter-spacing:.22em}
+.overlay p {margin:4px 0}
+:focus-visible {outline: 2px solid var(--accent);outline-offset:2px}
+@keyframes appear {from {opacity:.15;transform:translateY(4px)} to {opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce) {.msg {animation:none}}
+@media (max-width:480px) {
+  header {gap:4px;padding:7px}
+  #chat {gap:2px}
+  #chat button {padding:8px 6px}
+  #clock {font-size: .78rem}
+  #message {width: 4em}
+  .msg.user {margin-left:5%}
+}
+#mic[aria-pressed="true"] {background: var(--accent);color: var(--bg);outline: 1px solid var(--accent)}
+.content .source-editor {font:14px/1.55 ui-monospace,monospace;tab-size:4;min-height:200px;width:100%;min-width:0;padding:12px}
+#reminder-list:not(:empty){max-width:850px;max-height:18vh;overflow:auto;margin:0 auto 6px;background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:2px 12px}

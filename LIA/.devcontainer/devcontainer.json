@@ -1,0 +1,1 @@
+{"name":"LIA Local AI","image":"mcr.microsoft.com/devcontainers/python:1-3.11-bookworm","forwardPorts":[8000],"portsAttributes":{"8000":{"label":"LIA privada","onAutoForward":"notify"}},"postCreateCommand":"python -m venv .venv && .venv/bin/pip install -r requirements.txt"}

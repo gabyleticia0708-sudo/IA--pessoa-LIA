@@ -1,0 +1,4 @@
+// Never cache authenticated responses, chats, or personal data.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.mode!=='navigate'||u.origin!==self.location.origin)return;e.respondWith(fetch(e.request).catch(()=>new Response('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>LIA indisponível</title><body style="background:#100c19;color:#eee;font:18px system-ui;padding:32px"><h1>LIA</h1><p>Servidor indisponível. Inicie a LIA no Codespaces ou no Linux do Chromebook e abra o aplicativo novamente.</p><a style="color:#c084fc" href="/">Tentar novamente</a></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})));});
